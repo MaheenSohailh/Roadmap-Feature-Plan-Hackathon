@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Complaint </title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --bg-color: #f4f7f9;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            padding: 20px;
+            opacity: 0;
+            /* GSAP will animate this */
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #2d3436;
+        }
+
+        .header i {
+            color: #27ae60;
+            font-size: 1.2rem;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: inherit;
+            box-sizing: border-box;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .urgency-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .urgency-options {
+            display: flex;
+            gap: 15px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .low {
+            background: #27ae60;
+        }
+
+        .medium {
+            background: #f1c40f;
+        }
+
+        .high {
+            background: #e74c3c;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #0056b3;
+        }
+
+        /* Table Styling */
+        .my-complaints {
+            margin-top: 30px;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 10px;
+            background: #f8f9fa;
+            color: #777;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .pending {
+            background: #fff4e5;
+            color: #b7791f;
+        }
+
+        .resolved {
+            background: #e6fffa;
+            color: #2c7a7b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="mainContainer">
+        <div class="header">
+            <i class="fa-solid fa-headset"></i>
+            <h3 style="margin: 0;">Submit Complaint</h3>
+        </div>
+
+        <div class="form-card">
+            <div class="form-group">
+                <label>Complaint Title</label>
+                <input type="text" placeholder="Enter title">
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select>
+                    <option>Plumbing</option>
+                    <option>Electrical</option>
+                    <option>Internet</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <textarea rows="3" placeholder="Description"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Location</label>
+                <select>
+                    <option>Bedroom</option>
+                    <option>Living Room</option>
+                    <option>Kitchen</option>
+                </select>
+            </div>
+
+            <div class="urgency-container">
+                <span style="font-size: 0.85rem;"><i class="fa-regular fa-calendar-check" style="color:#27ae60"></i>
+                    Urgency</span>
+                <div class="urgency-options">
+                    <div class="option"><span class="dot low"></span> Low</div>
+                    <div class="option"><span class="dot medium"></span> Medium</div>
+                    <div class="option"><span class="dot high"></span> High</div>
+                </div>
+            </div>
+
+            <button class="submit-btn" id="submitBtn">Submit Complaint</button>
+        </div>
+
+        <div class="my-complaints">
+            <div class="table-header">
+                <span style="font-weight: 600;">My Complaints</span>
+                <span style="font-size: 0.75rem; color: #888;">Status: All | Category: All</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Complaint</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr>
+                        <td>503</td>
+                        <td>Wi-Fi Not Working</td>
+                        <td><i class="fa-solid fa-location-dot"></i> Bedroom</td>
+                        <td><span class="status pending">Pending</span></td>
+                        <td><i class="fa-solid fa-ellipsis"></i></td>
+                    </tr>
+                    <tr>
+                        <td>504</td>
+                        <td>Leaky Pipe</td>
+                        <td><i class="fa-solid fa-location-dot"></i> Dry Park</td>
+                        <td><span class="status resolved">Resolved</span></td>
+                        <td><i class="fa-solid fa-ellipsis"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <script>
+        // Animations using GSAP
+        window.onload = () => {
+            const tl = gsap.timeline();
+
+            // 1. Container animation
+            tl.to("#mainContainer", { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" });
+
+            // 2. Form groups animation (staggered)
+            tl.from(".form-group", {
+                opacity: 0,
+                x: -20,
+                duration: 0.4,
+                stagger: 0.1
+            }, "-=0.4");
+
+            // 3. Button animation
+            tl.from("#submitBtn", { scale: 0.8, opacity: 0, duration: 0.4, ease: "back.out(1.7)" });
+
+            // 4. Table rows animation
+            tl.from("tr", {
+                opacity: 0,
+                y: 20,
+                duration: 0.5,
+                stagger: 0.2
+            }, "-=0.2");
+        };
+
+        // Button Click Interaction
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            gsap.to("#submitBtn", { scale: 0.95, duration: 0.1, yoyo: true, repeat: 1 });
+            alert("Complaint Submitted Successfully!");
+        });
+    </script>
+
+</body>
+
+</html>

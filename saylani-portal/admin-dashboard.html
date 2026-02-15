@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saylani Admin-Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --saylani-green: #66b032;
+            --saylani-blue: #0057a8;
+            --bg-light: #f4f7f6;
+            --text-dark: #333;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Dashboard Container */
+        .dashboard-wrapper {
+            max-width: 1200px;
+            margin: 40px auto;
+            position: relative;
+            padding: 20px;
+        }
+
+        .admin-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            padding: 30px;
+            border: none;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+        }
+
+        .header-title i {
+            color: var(--saylani-green);
+            font-size: 1.5rem;
+        }
+
+        /* Stats Grid */
+        .stat-box {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .bg-users { background: #e8f5e9; color: var(--saylani-green); }
+        .bg-complaints { background: #ffebee; color: #f44336; }
+        .bg-lost { background: #e3f2fd; color: var(--saylani-blue); }
+        .bg-volunteers { background: #f1f8e9; color: #8bc34a; }
+
+        /* Table Styling */
+        .complaints-table th {
+            background-color: #fcfcfc;
+            color: #888;
+            font-weight: 600;
+            border-top: none;
+        }
+
+        .badge-custom {
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* Notifications Panel (Floating) */
+        .notif-panel {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            width: 350px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .notif-header {
+            background: #37474f;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notif-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            transition: background 0.2s;
+        }
+
+        .notif-item:hover { background: #f9f9f9; cursor: pointer; }
+
+        .notif-circle {
+            min-width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        /* Notifications Panel */
+/* Notifications Panel Base */
+.notif-panel {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+    overflow: hidden;
+    height: fit-content;
+}
+
+/* Desktop (Floating Right Side) */
+@media (min-width: 992px) {
+    .notif-panel {
+        position: absolute;
+        top: 20px;
+        right: 40px;
+        width: 350px;
+        z-index: 100;
+    }
+}
+
+/* Tablet & Mobile */
+@media (max-width: 991px) {
+    .notif-panel {
+        position: relative;
+        width: 100%;
+        margin-top: 30px;
+    }
+}
+    </style>
+</head>
+<body>
+
+<div class="container dashboard-wrapper">
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="admin-card main-content">
+                <div class="header-title">
+                    <i class="fa-solid fa-rectangle-list"></i>
+                    <h4 class="mb-0 fw-bold">Admin Dashboard</h4>
+                </div>
+
+                <div class="row g-3 mb-5 stats-container">
+                    <div class="col-md-6 col-xl-3">
+                        <div class="stat-box">
+                            <div class="stat-icon bg-users"><i class="fa-solid fa-users"></i></div>
+                            <div><small class="text-muted">Total Users</small><h4 class="mb-0 fw-bold">540</h4></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xl-3">
+                        <div class="stat-box">
+                            <div class="stat-icon bg-complaints"><i class="fa-solid fa-circle-exclamation"></i></div>
+                            <div><small class="text-muted">Open Complaints</small><h4 class="mb-0 fw-bold">12</h4></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xl-3">
+                        <div class="stat-box">
+                            <div class="stat-icon bg-lost"><i class="fa-solid fa-briefcase"></i></div>
+                            <div><small class="text-muted">Lost Items</small><h4 class="mb-0 fw-bold">6</h4></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xl-3">
+                        <div class="stat-box">
+                            <div class="stat-icon bg-volunteers"><i class="fa-solid fa-hands-helping"></i></div>
+                            <div><small class="text-muted">Active Volunteers</small><h4 class="mb-0 fw-bold">24</h4></div>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="fw-bold mb-4">Complaints Management</h5>
+                <div class="table-responsive">
+                    <table class="table complaints-table align-middle">
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>Item</th><th>Category</th><th>Location</th><th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-row">
+                                <td class="text-muted">508</td><td>Door Marker</td><td>Maintenance</td><td>Gen-Room</td>
+                                <td><span class="badge-custom bg-success text-white">Resolved</span></td>
+                            </tr>
+                            <tr class="table-row">
+                                <td class="text-muted">502</td><td>Messy Hallway</td><td>Cleaning</td><td>Main Entrance</td>
+                                <td><span class="badge-custom bg-warning text-dark">In Progress</span></td>
+                            </tr>
+                            <tr class="table-row">
+                                <td class="text-muted">505</td><td>Water Leakage</td><td>Plumbing</td><td>Restrooms</td>
+                                <td><span class="badge-custom bg-primary text-white">Assigned</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="notif-panel">
+                <div class="notif-header">
+                    <div class="d-flex align-items: center; gap: 10px;">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="fw-bold">Notifications</span>
+                    </div>
+                    <span class="badge bg-danger rounded-pill">4</span>
+                </div>
+                <div class="notif-body">
+                    <div class="notif-item">
+                        <div class="notif-circle" style="background: #ffa726;"><i class="fa-solid fa-check"></i></div>
+                        <div>
+                            <p class="mb-0 fw-bold small">Complaint Marked as Resolved</p>
+                            <small class="text-muted">ID: 21133331 • 4m ago</small>
+                        </div>
+                    </div>
+                    <div class="notif-item">
+                        <div class="notif-circle" style="background: #5c6bc0;"><i class="fa-solid fa-laptop"></i></div>
+                        <div>
+                            <p class="mb-0 fw-bold small">Laptop Found: Matches Report!</p>
+                            <small class="text-muted">ID: 53584b • 12m ago</small>
+                        </div>
+                    </div>
+                    <div class="notif-item">
+                        <div class="notif-circle" style="background: #66bb6a;"><i class="fa-solid fa-calendar-day"></i></div>
+                        <div>
+                            <p class="mb-0 fw-bold small">Reminder: Event Tomorrow</p>
+                            <small class="text-muted">Campus Hub • 45m ago</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<script>
+    // GSAP Entry Animations
+    window.addEventListener('load', () => {
+        const tl = gsap.timeline();
+
+        // 1. Animate the Main Card
+        tl.from(".main-content", {
+            duration: 1,
+            y: 50,
+            opacity: 0,
+            ease: "power4.out"
+        });
+
+        // 2. Stagger the Stat Boxes
+        tl.from(".stat-box", {
+            duration: 0.8,
+            scale: 0.8,
+            opacity: 0,
+            stagger: 0.1,
+            ease: "back.out(1.7)"
+        }, "-=0.5");
+
+        // 3. Slide in the Notifications Panel
+        tl.from(".notif-panel", {
+            duration: 1,
+            x: 100,
+            opacity: 0,
+            ease: "power3.out"
+        }, "-=0.8");
+
+        // 4. Stagger Table Rows
+        tl.from(".table-row", {
+            duration: 0.6,
+            opacity: 0,
+            x: -20,
+            stagger: 0.1,
+            ease: "power2.out"
+        }, "-=0.4");
+    });
+</script>
+
+</body>
+</html>

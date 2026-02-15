@@ -1,0 +1,109 @@
+/* --- GENERAL RESET --- */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  height: 100%;
+}
+
+/* --- LOGIN CONTAINER --- */
+.login-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* --- LEFT PANEL --- */
+.left-panel {
+  background-color: #f8f9fa; /* light background */
+  color: #0057a8; /* Saylani blue */
+}
+
+.left-panel h1 {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.left-panel h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.left-panel p {
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 400px;
+}
+
+/* --- RIGHT PANEL --- */
+.right-panel {
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- LOGIN CARD --- */
+.login-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.login-card h3 {
+  color: #0057a8;
+  font-weight: 600;
+}
+
+/* --- ROLE BUTTONS --- */
+.role-btns button {
+  flex: 1;
+  margin-right: 10px;
+  font-weight: 500;
+}
+
+.role-btns button:last-child {
+  margin-right: 0;
+}
+
+/* Active role button */
+.role-btns button.active {
+  background-color: #0057a8;
+  color: white;
+  border-color: #0057a8;
+}
+
+/* --- LOGIN BUTTON --- */
+button[type="submit"] {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* --- REGISTER LINK --- */
+#registerBtn {
+  color: #66b032; /* Saylani green */
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#registerBtn:hover {
+  text-decoration: underline;
+  background-color: transparent;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .left-panel, .right-panel {
+    width: 100%;
+    text-align: center;
+  }
+
+  .login-card {
+    width: 90%;
+  }
+}
